@@ -4,44 +4,561 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiểm tra thường xuyên Toán 6 – Học kì II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--m:#85CED1;--chu:#1E1A1B}
+:root{
+  --m:#0E2748;
+  --navy:#0E2748;
+  --navy2:#16416E;
+  --teal:#176874;
+  --gold:#F6DC86;
+  --gold-deep:#C99324;
+  --red:#A92222;
+  --chu:#1A2433;
+  --muted:#5A697B;
+  --bg:#F4F7FA;
+  --card:#FFFFFF;
+  --border:#DCE4EE;
+}
 *{box-sizing:border-box}
-body{margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:var(--chu);font:16px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.khung{max-width:1080px;margin:0 auto;padding:0 16px}
-.dau{background:linear-gradient(135deg,var(--m),color-mix(in srgb,var(--m) 88%,#000));color:color-mix(in srgb,var(--m) 24%,#000);padding:26px 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.dau h1{margin:0;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.25}
-.dau p{margin:.35em 0 0}.dau p:empty{display:none}
-.tim{margin:18px 0 6px}.tim input{width:100%;font:inherit;padding:10px 14px;border:1px solid color-mix(in srgb,var(--m) 45%,#ddd);border-radius:12px;background:#fff}
-.nhom{margin:22px 0 6px;font-size:1.12rem;color:color-mix(in srgb,var(--m) 50%,#000)}
-.bai{display:grid;grid-template-columns:2.4em minmax(9em,1fr) auto;align-items:center;gap:8px 12px;background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:9px 12px;margin:8px 0}
-.so{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.88rem;font-weight:700;background:color-mix(in srgb,var(--m) 16%,#fff);color:color-mix(in srgb,var(--m) 50%,#000)}
-.ten{font-weight:700;overflow-wrap:anywhere}
-.nut{display:grid;grid-template-columns:repeat(4,122px);gap:6px}
-.n{display:flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:6px 8px;border-radius:4px;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
-.n:hover{filter:brightness(1.12)}.n:focus-visible{outline:3px solid #111;outline-offset:2px}
-.bai-giang{background:#1C7378}.luyen-tap{background:#2C5D96}.lam-bai{background:#BA3A2C}.trinh-chieu{background:#8D3567}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--chu);
+  font:16px/1.5 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.khung{max-width:1100px;margin:0 auto;padding:0 18px;width:100%}
+
+/* Top institutional bar */
+.topbar{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(90deg,#0C2342 0%,#143B66 55%,#13566B 100%);
+  color:#fff;
+  padding:12px 0;
+  border-bottom:2.5px solid #D7A843;
+}
+.topbar-wrap{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo-frame{
+  width:58px;
+  height:58px;
+  flex:none;
+  background:#fff;
+  border-radius:12px;
+  padding:4px;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+  border:1.5px solid rgba(246,220,134,.75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.school-name{line-height:1.22}
+.school-name small{
+  display:block;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:#E8D59E;
+  text-transform:uppercase;
+}
+.school-name strong{
+  display:block;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(1.05rem,2.1vw,1.38rem);
+  font-weight:800;
+  color:#FCE38A;
+  letter-spacing:.02em;
+}
+.tet-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.top-blossom{width:155px;height:58px;display:block}
+.tet-badge{
+  position:relative;
+  background:linear-gradient(135deg,#991B1B 0%,#C42828 50%,#8C1616 100%);
+  border:2px solid #F3CC65;
+  border-radius:12px;
+  padding:7px 18px;
+  text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.32), inset 0 0 0 2px rgba(243,204,101,.28);
+  color:#FCE38A;
+  line-height:1.15;
+}
+.tet-badge span{
+  display:block;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.tet-badge b{
+  display:block;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:1.18rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:#FFF2B8;
+}
+
+/* Main Hero Banner */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0D294D 0%,#12466A 52%,#186A76 100%);
+  color:#fff;
+  padding:38px 0 40px;
+  border-bottom:3px solid #D7A843;
+  box-shadow:0 8px 26px rgba(13,41,77,.2);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(246,220,134,.13) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.5;
+  pointer-events:none;
+}
+.decor-left,.decor-right{
+  position:absolute;
+  top:0;
+  height:100%;
+  width:270px;
+  pointer-events:none;
+  z-index:1;
+}
+.decor-left{left:0}
+.decor-right{right:0}
+.hero-inner{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  max-width:780px;
+  margin:0 auto;
+}
+.hero h1{
+  margin:0;
+  font-family:"Playfair Display","Be Vietnam Pro",Georgia,serif;
+  font-size:clamp(1.5rem,3.4vw,2.35rem);
+  font-weight:800;
+  color:#F9E08B;
+  letter-spacing:.02em;
+  line-height:1.25;
+  text-shadow:0 2px 12px rgba(0,0,0,.3);
+  text-transform:uppercase;
+}
+.hero p{
+  margin:10px 0 0;
+  font-size:1.06rem;
+  font-weight:500;
+  color:rgba(255,255,255,.94);
+}
+.hero p:empty{display:none}
+.gv-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  margin-top:20px;
+  padding:9px 22px;
+  border-radius:12px;
+  background:rgba(14,39,72,.52);
+  backdrop-filter:blur(6px);
+  border:1.5px solid rgba(246,220,134,.55);
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+  font-size:.96rem;
+  color:#fff;
+}
+.gv-pill .gv-item{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.gv-pill .gv-sep{width:1px;height:16px;background:rgba(246,220,134,.45)}
+
+/* Main Content */
+main.khung{flex:1;padding-top:24px;padding-bottom:28px}
+.info-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:22px;
+}
+.info-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 3px 12px rgba(14,39,72,.05);
+}
+.info-ic{
+  width:42px;height:42px;border-radius:11px;
+  display:grid;place-items:center;
+  background:#EEF4FA;color:var(--navy2);
+  font-size:1.25rem;flex:none;
+}
+.info-card small{display:block;color:var(--navy);font-size:.86rem;font-weight:700}
+.info-card span{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+
+.tim{margin:0 0 16px}
+.tim input{
+  width:100%;
+  font:inherit;
+  padding:11px 16px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(14,39,72,.04);
+}
+.tim input:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 3px rgba(22,65,110,.14)}
+
+.nhom{
+  margin:22px 0 10px;
+  font-size:1.08rem;
+  font-weight:700;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nhom::before{content:"";width:5px;height:18px;border-radius:4px;background:var(--gold-deep)}
+
+/* Exam Card matching approved mockup */
+.bai{
+  display:grid;
+  grid-template-columns:46px minmax(12em,1fr) auto;
+  align-items:center;
+  gap:14px 18px;
+  background:var(--card);
+  border:1.5px solid #E2CCA0;
+  border-left:5px solid #0E2748;
+  border-radius:16px;
+  padding:18px 22px;
+  margin:14px 0;
+  box-shadow:0 6px 20px rgba(14,39,72,.07);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.bai:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(14,39,72,.12);
+}
+.so{
+  width:42px;height:42px;border-radius:11px;
+  display:grid;place-items:center;
+  font-size:1.08rem;font-weight:800;
+  background:#FFF9EB;
+  border:1.5px solid #DFB963;
+  color:var(--navy);
+}
+.ten{
+  font-weight:800;
+  font-size:1.08rem;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+.ten::after{
+  content:"Phần I: 5 câu trắc nghiệm • Phần II: 2 câu đúng/sai • Phần III: 3 câu ngắn";
+  display:block;
+  font-size:.86rem;
+  font-weight:500;
+  color:var(--muted);
+  margin-top:4px;
+}
+/* 2x2 button grid on desktop matching mockup */
+.nut{
+  display:grid;
+  grid-template-columns:repeat(2,134px);
+  gap:9px;
+}
+.n{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:7px 12px;
+  border-radius:10px;
+  color:#fff;text-decoration:none;
+  font-weight:600;font-size:.9rem;white-space:nowrap;
+  box-shadow:0 3px 9px rgba(0,0,0,.14);
+  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;
+}
+.n:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.n:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px}
+.bai-giang{background:linear-gradient(135deg,#1A837C,#26A096)}
+.luyen-tap{background:linear-gradient(135deg,#316394,#467DB2)}
+.lam-bai{background:linear-gradient(135deg,#BC2E24,#D84136)}
+.trinh-chieu{background:linear-gradient(135deg,#7E2A64,#9E3F80)}
 .trong{visibility:hidden}
 [hidden]{display:none!important}
-footer{text-align:center;color:#566;padding:22px 0 30px;font-size:.93rem}
-@media(max-width:860px){.bai{grid-template-columns:2.2em 1fr}.nut{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
-@media(max-width:560px){.nut{grid-template-columns:1fr 1fr}.n{min-height:44px}.trong{display:none}}
+
+footer{
+  margin-top:auto;
+  text-align:center;
+  color:var(--muted);
+  padding:18px 16px 24px;
+  font-size:.88rem;
+  border-top:1px solid var(--border);
+  background:#fff;
+}
+
+@media(max-width:900px){
+  .decor-left,.decor-right{width:165px;opacity:.55}
+  .top-blossom{display:none}
+  .info-strip{grid-template-columns:1fr}
+  .bai{grid-template-columns:42px 1fr}
+  .nut{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+  .decor-left,.decor-right{width:115px;opacity:.35}
+  .hero{padding:28px 0 30px}
+  .gv-pill .gv-sep{display:none}
+  .nut{grid-template-columns:1fr 1fr}
+  .n{min-height:44px}
+  .trong{display:none}
+}
 </style>
 </head>
 <body>
-<header class="dau"><div class="khung"><h1>Kiểm tra thường xuyên Toán 6 – Học kì II</h1><p>Trường THCS và THPT M.V. Lô-mô-nô-xốp – Năm học 2026–2027</p></div></header>
+<div class="topbar">
+  <div class="khung topbar-wrap">
+    <div class="brand">
+      <div class="logo-frame">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADcALYDASIAAhEBAxEB/8QAHQABAAIDAAMBAAAAAAAAAAAAAAYHBAUIAgMJAf/EAE8QAAEDAwIDBAUGCQcKBwAAAAECAwQABREGEgchMRNBUWEIFCIycRVCUoGRoRYjJGJygrGywTM0N0N0krMXNkRzdaKjtMLwOFNkdoPR4f/EABwBAAEFAQEBAAAAAAAAAAAAAAADBAUGBwIBCP/EAEARAAECBAMFBQUECgEFAAAAAAECAwAEESEFMUEGElFhcRMigZGxFDKhwdFScrLwBxUjJDNCkqLh8YIWYoOz8v/aAAwDAQACEQMRAD8A7+pSlEEKUqJcS9XjQvDC66kShLj7DYRHbV0U6shKAfLJBPkDSjTanVhtGZNB4wk88lltTqzQJFT4Rj624raK0Bta1BdcS1jciFGT2r6h47R7o81ECq/jelVw/em9k/ar/HaJwHlMNqA8yErJ/bXI1xuM67XaTc7nLdlzJLhdefdOVOKPef8A67ulYua0SW2QlUtgPKJVyt5f5jLprbicW6SwkJToCKnx/wAR9HdM6u07rCzi6aburE+NnCi2cKbP0VJPNJ8iK3dfO3QeuLvoDWUe/wBqdXtSQmTGz7MlrPtIUP2HuODX0Htdxi3eyQ7pBc7SNLZQ+0v6SFJCgfsNVPG8GVhrgoaoVkfkYumz2PJxVo7wotOY+YjLpSlQcWKFKZpRBClKUQQpSlEEKUpRBClKUQQpSlEEKUpRBClKUQQqo/STgSZvAOc5HSVCLJYkOAfQC8E/VuBq3Kxblb4l2tEm2T2EPxZLSmXml9FoUMEH6jTiUf8AZ30PU90g+UNJ6W9ql3GK03gR5x80ehpVn8T+CupdA3Z+REiSLlYColicygrLae5LwHNJHTd0PXyqr9yc++n7a2WVm2ZpsOtKqDGETck9KOFp9NCI8hyIr6AcIGJMXgVpRmWFB0W1o4V1AIyn7iK5X4TcFL7rm+R7hd4MiBpxtYW8+8koVKA/q2geZz0KugHia7Fv9zGm9GyZsK3PS3IzO2NBitlSnV4w22lI8TgeQ591Una2ebfUiVaNSDU8tKRf9i8Pdl0uTjwokig56k/SKm1b6TenNN6kn2OJp65XGTBfXHdWXEMtlaTg7TlRIyPCoRK9La8rWfUdFwWx3dvMWs/ckVr9PejPrXUk5d21lc41l9ZcU+62kesSFKUSo5AO1OST3n4Vblg9G7hlZkJVNt8m9PAc1z3yUk/oI2p+0GkV/qKUSEqBcVrQmlfMCF2/+op1RUkhtGlQAadKExUh9LPV+7H4NWEeRW7n96tpB9KPWL2Cvh8xLT3+qrfH/Qquibbo3SlmbSi06atMIJ6FiI2k/bjNbpKAlISBgDoByqOcxLDjZEp5qPyiUZwrFRdyc8kj5xQ9v9JRa9vyvwy1PFSeq4zZeH+8lNS62ce+G89YbmXWTZnT8y6xHI+P1iCn76svH/ea8HGW3kFDqErSe5QyPvqPcflF5MlPRX1BiUalp5vN8K6o+hEYtsvFqvUQSrRc4c9g9HYryXU/akms6tKdJaa9b9bRY4DMnOe3YZDLn99GD99bhCA2gIBJAGBk5P2mmKt2vdiQb36d+nhHlSlK5hSFKUoghSlKIIUpSiCFKUoghWHdLpb7LZ5N1ukxqJDjNlx5904ShI7yazD0rjDj7xYd1jqZembLJPyBbnSlSkHlLeTyKz4pSchP1q8MSeE4YvEXw0mwGZ4D68Ih8axdvDJcuquo2A4n6cY6X0nxa0BrNATadQRkSScGHMPYPdfoK94fDNSQWDT3rPrgstt7XO7tvVkbvjuxXzb68iM/GuguA3COXqhDWq9UuSjYW1fkkFbqwmYoH3lDP8mCOnziPAc5/FNnGZFsvh4hPClSeWYis4RtTMYg4lhTAUrjWgHM2MdaJ2KSFJwQRyI8K/cCvxttDTaW20hKEgBKUjAA8BXlVNi/R6JUqLBhOy5b7bDDSCtx1xW1KEjmST3CqZvvpGWWJMWxYLLIuaEnHrDrnYIV5pGCoj4gVj+kbqGTGttq01HcUhqWVSZGOW9KCAlJ8txJx5CueKpePY+9LvGXl7UzMansdsXLT0qJ2eqoKrRNaCgNKml846V0/wCkRp+4S0xr9a5Fo3HAkBwPtD9LACgPPBq4o8hmTGbkR3UOtOJCkOIO5KgRkEEdRXBFdAejtqqU+ifpGU6pxqO2JUTcc7ElW1aB5ZKSB5mvcD2hdmHhLzN65H5GDa/YmXkpYzsjUBPvJJrbKoJvbXP4RflKUq5xlkKUpRBClKUQQpSlEEKUpRBClKUQQpSh6UQRVXH/AFw5o3hQ+1Be7K5XVRhR1JPtISRlxY+CeQPioVw5yxgdB0q8PSi1Au5cXY9kSslm1Q0J255do77aj/d7MfVVH1qezEkJeSSsi67n5fCMa2tnzNT6kA91Fh8/j6RN+FGgneIfEmJZVb0wGx6xPdTyKWUnmAe4qOEj4k91d9Q4kaBb2IMNhDEdhCW2mmxhKEgYAA8ABVLejFpNFm4Vr1E81iXeXi4FEcwy2ShA+BO9X1irwqm7S4gZqbLYPdRYddT8vCL5slhiZOSDpHfXc9NB5X8YUpTpVei0xRnpG6dkyrTbNTRm1LRCKo8nHPYhZBSo+W4Y/WFc7V3Dqe9aZtFlV+FM2HHhSfxBTK5pd3cinb3jnz8O+qavvo/Qrmv5S0Rf46Ij3toYkEutgH6DqcnHxB+NUjH8EcmHy9LXJpUVv1jWdjNrGJKTTKz9UpBO6qhodSOoJ/1FB1dfo5WeS7qq634oIjMRvVAruU4tQUQPgE/eK87P6OF2cmpN+1BEajg5UiElTi1DwBUAB8cGrm/BFNq0H+DGknkWdBSWxJ2dotAV7yx9Jw+JPXn3YpHBMCmGnhMvpoE3A1JhztbthJTMoZGTXvFdAVUNEit+vgIri++kTBt17mQLfpt2YmO8tkPqlBCXNpxuACTy5Vp0eklcHXtjGjmXD9FExSj9gRU9sXA3QdnQlUm3u3Z8Y/GT3N4z+gMJ+0Gp7BtVqtbQat1uiREAY2x2UoH3CptuUxZw7zj4TyAB+QipPYjs4wkIYlFOEaqUU150BPyiprdxr1JMxnhbe3En50fer95sVLIHElcgD1/QusIBPVS7cXEj60En7qnPLwNOXhUk1LTKPeer/wAR8ogpiekXP4cqE9FqPrX0jAt15gXRP5Kt0KAyUPMrZUP1VgGthX4Md1ftP01peIhVCe7lClKV7HkKUpRBClKUQQr8V7pr9r8V7pogjgLjNJXL496qdWrJTOLQ+CEpSP3agvPacDJxyqc8ZYy4nHvVTS04Kp6nR8FpSofvVCo+PW2s9N6c/aK2iQIEm2R9kekYHiIJnXQr7R9Y+jWkLU3Y9A2W0NoCUxILLOB4pQAfvzW6rwax2KMdMDFedYytRUoqOsby2kIQEjICFRLX+vLboTTSp8sB+U7lESIDhTy/4JHUn+JFSaZKjwYD02U6lphlCnHHFdEpAyT9gri7XWr5ettaSb1IKksZ7OIyTyaaB9kfE9T5moHHcV9gZ7nvqy+sXDZDZz9czR7T+Ei6ufAeOvKMHUepbzqy+uXe9y1Pvq5ISOSGk/RQO4f9mtxw/g63u+oU2vRtynQSfbfeZfU2yyn6S8cvgMZNaKxWS4aj1HEslra7SVKXsTnokdSpXgAMk/CuydF6OtWidMNWi2Iyrkp+Qoe2+5jmtX8B3DlVQwTDXcQfL7iiEjM6k8Kxpm1mOyuCSiZNltJWRZNBQDiR6DUx7tM2KTY7Ulide7heJZA7SVMcyVH81PRI8uviTWwud1t1mtb1yus1iHEYTudffWEIQPMmtdq7Vtl0VpSTf77I7GMyMBKea3Vn3UIHeo+H1nkDXDnEjijqLiRfFSbm6Y1taUTFtza/xbI7ifpL8VH6sCtjwTAnJ40R3WxmfkOJj5p2h2kbkKqX3nFXAFvE0yHTwjoq9+knpWUmTbtLXNmJMSrazPvEN4xHB4js8rHxUkCqa1nrDja7CXdbhqWU9Z1nCZun30mH8Ctnmn4LwahkLQtw+TmrtqObF03bHRuafuO7tXx4ssJHaOfHAT+dW2tOs9N6GmKk6NttyuE4pKFzrtILLLgxggxWVAKT5OLV8KuTGFy0qr90T2h5gH+6wHx6RQZnGJucT++L7MaUJH9tyfh1iHO3+9vu7nr7cXFnvXMcJP8AvVsbfrjWlncDtu1ZeopHP2Zrm37CSKntu4kuX63N2yHPgaFu4yGpVuiNMQZSiScPEIK2Fc8bwSjxCetR66654safvL1rvGp73HltY3svvBYIPMKGcpUkjmFDII6VJpWpwlpTKQeBOY4jukEdMtYiVIS0A8l9RHEDXge8CD18Isvhp6QWtDHvadQLj31Futi57YUlLLqtjjYUkrSMH2VqPNPUVemgOLuj+IbYYtUxUa5pTuctsvCHhjqU9yx5pJ88Vy3pLX19nWzVcu+MWi6tRbG6T61bmQpZW602lCltpSspO45GeeKj0a96ElTWpL1ju2mJrSwtubYZheQ2r6QZeO4fquCoCcwNqYW5RvdIpdNCBbUWPkIssjtG9Kobq7vpNbLqCb6G/wATH0C69KVVHCLiSxqO3fI9x1TabzNZADMtomNIfT4Ox1gELHeUFST5Hra/UVSJiXXLuFtwXH51jQ5Sabmmg62bH86QpSlIQ5hSlKIIUPSlKII4y9J+xrt3GdF1CcNXSE25ux1W3+LUPsCPtqlOeDt645fGuzvSY0grUHChN8itlcqyO+sEAcyyr2XB9Xsq/VNcY9DWrbNTQmJFKdU2Phl8IxfauSMriKzovvDxz+NY+kOlbmi86Hs91bUFJlwmXwR+cgGtvVOejXqVF74LsWxbgMmzvKhrHfsJ3tn4YUR+rVx1mc9LmXmFsnQkRreHTImpVt4fzAf5+MVVx+v6rVwu+TmFlLtzfTHOP/LHtr+3AH11yx3VevpKPrNx07Gz7Abfcx55QKok5CSR1xyrJ9pni5PKT9kAfCvzj6L2AlUsYQhwZrJJ86egjoz0edJIjWKVq+U0C/LUY8Yke60k+0R+koY+CavBSkoSVKIAHea02kbU3Y9CWm0tpCRGiNtnzVtBUfrJJrQ8W7o1a+E10U9eWbO3IR6suasblNoXyX2aBzW4U7glI7yCSACa0TB5AMstSyc7eZzjEtpMXM3NPzqza9OgyHlHMfFHVN64x8Unrbp78ZZLXvSytbgbYQgHDkp1Z9lCSRyJ+aABzJFRI3rTmjT2Wlm2b1ek+9fZbOWWVf8ApWFju7nXAT3hKeta6/6qRLtidO6dhqtOnWlhaYm7c7KWOjslY/lF+A91HRI7zGa2mTkAlpLShRAyTx5q414Zcax8+TuIlbynUnecOauHJI0pxz4UjJn3CddLi7cLlMfmS3jucfkOFa1nzUedY1KVLJSEiiRQRDqUVHeUbwqYWS/2662ZrSesXlCAjIt91273bUo93iuOT7zfd7ycEYMPr9AJICUlRPIADJJ8BSL7CXU0OYyOoPH8+NoVl31Mqqm4OY0I4H88xeLBnWO46J4X36LdmUtzLpco8FooVuQ8wykyFONqHJbaitjChyOar2rgvcSHeYMLhPndftPwgIEguE9vLUO1kwzk47wlvHzmin51VAQQcEEHwPIimWFulaVFfvE16g2BHUDzrD/FWQ2pIR7oFONDmQeYJ8qGPNl52PJbkMOraeaUFtuIOFIUDkEHuIPfXdnBbiKOInDxuVLWn5XhERp6By3Lx7LgHcFjn8Qod1cH10HwM1GjQs7TFsfDaV6ulPLeUoe0hlA7KMf1nQ79VRu1EmmYlgoDvjLyqfgPOJbZCfVLTe6TRCrHzoPifKsda0oOlKy+NghSlKIIUpSiCPTKjMTIbsSU0l1h5Cm3G1jIWkjBB8iCa+f3E/Qsnh9xGm2JxKzDJ7aC8r+sYUTt5+I5pPmPOvoPVccY+GbHEfQyo7AbbvMPL0B5XIbsc21H6KsAeRAPdU9s/ivsEx3/AHFWPLgfD0itbT4N+sZarY/aJuOfEePrHM/o+a5To/iu1DmvBu23gCG8VHCUOZy0s/rEp+C67eByK+Z8yHLt1xfgzo7saVHcLTrLg2rbWDgg+BFdscCOJqNeaFTb7jIBvtsQlqUFH2n0dEPfXjCvzgfEVNbWYdUieayNj8j8vKIHYrFab2HumhF0/MfPziL+kpDVu07cMez+PYJ8ztUP2GqIYwZbO7p2ic/aK6y426fXfuEsxcdvfIt60zWwBkkJyFj+6VH6q5IOdp29ccjXz5tOwWp7f0UAfK3yj672AmxMYQGQboJHncevwjvtGA2NvTHKuX/S2uijN0xZUn2EoflqHmSlCT9m77a6L0tc27zom1XVtYUJMRt3I8SkZH25rl70sULHESwrI9k21QHxDpz+0Vs+y265PtK0oT8I+ZdswtnDnUHOoB/qEc/0pStajFYUpSiCFTDQUaPDnTNZXFpLkGwNpkobX0kS1HEZrzysbz+a2qomww9KlNRozK3nnVhttpsZUtROAkDvJJAqXa0eYs0CHoK3vodbti1PXF9o5TInqADmD3pbADSfgs/OplNkrpLpzVnyTr9B15Q+kwG6zCsk5c1aeWZ6U1iLGfNN2N0Mt314veseshWF9ru3b8/S3c81J9cMs3RuBrmC0htm9BYmNNjCWJyMdukDuC8pdA8Fkd1Q/vqaaJQq/We9aGKS49cGvXbajqfXWAVJSnzcbLrfmdteTSQ1uvp/lsfu6+WfhHsoS9vMK/muPvDLzy8Y0WmbC/qXU8a0NOpYQ4St+Sv3YzKRucdV5JSCfsHfWff9VJncQ279a21RoUBxlu2sk4LMdjAaHxwncfNRrY3lxjRemJGkYjiHb3OCfluS2oKDCAQpMJCh1wQFOkcioBPRJzB1e4r4GuWx7QovH3aUT01PjpyvrHTp9mSGUnvVqrkRkPDXnbSPppGeTJhtSEe64gLHwIz/ABr21rrAhbelba24crTFaCviECtjWNKFCQI3lBqkEwpSleR1ClKUQQoRkUpRBFH8c+CidaRV6n0ywhGoWUfjWRhInIA5AnucA6Hv6HuI5X0xqS+6B1uxebdvjT4bhQ6w8kpCxnC2nE9cHGCO44PUV9GDzFVDxc4HWniA0u8WlTVt1ElPJ/GG5QHRLoHf4LHMd+RVqwXHUtI9knLtm1eHLp6RStoNm1PL9tkbOi5HHmOfrEy0Prex8RtFt3i1KSUODspMR0grYcx7Tax+w9COdcucSNGvaK13JtoQr1F0l+E4eimifd+KT7J+APfUTsd71xwT4jrDkN2FLRhMqBJz2UprPiOSh1KVp6H6xXTr8rSPH/hgV2iUli5xvbQ29jtYT2PdWB1Qrpkcj1HMYqr7a7JqWz2sv3k5pPXQ9dDF8/Rnt8mVm+xm+6o2WOn8wHLUcCeUer0e9TpuOhn9OPOD1i2OEtpJ5llZJGPgrcPsqIelpZFuWTTmoW0Haw+7DcUO4LSFp+9tX21AtM3i8cMeJ6H50V1l6I4WJsU9VtHG4Dx7lJPQ4FdLa/sMPibwZnW+3PNveuRxJgPA5BcT7bZz3ZIwfiajdh8YDa2w7ZTZoemXwFvCJn9KWzpV2rjF23hvJIy3syPE3HIxwBSvN1p1h9bD7SmnW1FC21DBSoHBB8weVeFfQoIIqI+VCKGhhSnXpUu0tpuKqEnU+pGXl2hCyiNCZz292eH9S0BzCBy3uAYSOQyogUk++llG8r/fIQtLy6317iP9DiYyrCkaL0unWckBN5mpW1YmVDm0OaXJpHcE80N+KyVfMqEEknmSfM86n930przUt2d1BqWHFsLLoCUO3d5FvZZbSMIbabWd2xKcAJSk/aawRD4fWH2pt0marlj/AEe3JVDhg/nPODtFj9FCfjUexMISSuu+s57t6cBXIU5kXqYkJiWWoBFNxtOW9avE0zNeQNBQRoLHp68akuRg2aC5JcSne4rIS2yjvW4s4ShI+kogVLYeobPw3lsuaVej3m/tuJXIvJRlhgA5U1FSoe1uAKVPEZIJCAAcnQ3vWd2vFtFoaRFtVmSrci1W1vsWM9yl8yp1X5yyo/Co735pdTC5gUfsn7I16n5C3GsIJmG5Y/u91faOn3Rp1N+kSTXtrjWjiJdI0H+YuuCXE/1DyQ639iVgfVWDpe0O3/W1osjKSpc2Y0xjyUsAn6hk/VW51f8AlmkNGXk++7a1wHD4qjPrQP8Ahqb+6rK9F/Ra7vr+Rq6S1+R2lBbZURyVIWMcv0UEn9ZNNH532bD1OrN0gjqR3fWHkvIGbxJLKBZRB6JPe9I69QkIbCUgBIGAB4V5UHIUrI43CFKUoghSlKIIUpSiCFKUogiOax0NpnXVkNs1HbW5KE5LTo9l1lX0kLHNJ+494Nczah4LcRuFeohqnh7Pk3OOwSoORk/lLaO9LjXR1PjjOfoiuvK/MDwqTkcWfkwUJug5pNwYh8SwSXniHFDdWMlCxH1jldGt9HcZbc1bNUGPpfWjA7JiY5lMaSof1aieacn5quYPQnpW64cayuvDTUq9Ca5aciQHF5ZddOUx1E+8lXQtKPeOh5+NWtrXhJobXaVuXqzIRNUMCfFPZP8A1qHJXwUDVZ3Pg9r6yWgWiBcIWt9Pt/yNtuyzGlxv9Q/zCT5E7T9GorEcIlJp4TuHK7J7VKvdVy3vrSLDg20c7JSxwvGEdvLHJSffQeIT8hWvia6fjjwctXy3K4hM3lFqtb4SueG4bkkpdJx2qUt9Eq5ZJIGeefaqlW4fDVh5DXyhqy9vLIShuJDYhhZ8AVKcV/u5roPSms7holr8F9Z2y6fILiS0lm7xsPRUnkUbhlqQ119xWQPm45VqNd8Orvp3To1DwThwPkx9tS5Ei3JLtwCTnPZOqKiG8ctre1Qxzz3W7A8ddUkSk2ShYsASAP6qGo4EEg5WMUHaXZpltap2R3XGzckAk1+6SKHilQBGdxSIEtHD/RkJUjUWgI5uKm/yayzrk7Kl5PRcjbsbYT37SkrPgBzqK3Li1r24Npjs3xVrito7FqNaWkQ0NN9yElACgkeG6oY4XC8sulRcKiVledxV35zzz8a8Ku7GGtjvvd9XOpA6Ak0jPH8UdPcZ7ieVAT1IAr6R7H335UlUmS84+8o5U66srWfio869dKVJAACgiMJJNTClKk+iuH+qNf3oW/TtuU6lJAelueywwPFa/wDpGSfCk3nkMoLjhoBqYUYYcfWG2k1UdBG/tem7vrLh7o+wWZjt5rt3uLSM+62jZGUpaj3ITkkn+JFdn6G0fbtC6Gg6btntNx0ZceIwp5w81uK8yfsGB3Vr+GvDy38OtFMWSO+ZkhKluvS1oCSta9u7aPmp9lPLPcM862F/v79vS6IrS1JZLaHXENdqsrcUEobQjIyo5BJJwAR1zWT43jPtJLaT+zBURzqSa+UbPs9gPstHFj9qoJB5UAFPOJHSopZtSyZE1ceWh4Bt5Md1L8fsHmFrGUbkhSkqSroCDyPIjwldQaHAsVEWRxpTZoqFKUruE4UpSiCFKUoghSlKIIUpSiCFK8StI6nvxXlRBHrdZaeaU062laFcilQyD8QaxoNpttsDgt0GPEDqty0sNhCVHxwOWfOs2lEeUGcQDWvBvQeunFyrraRHuCv9PgnsXj+kQML/AFgapW9+iZdW3Vr05qyJIb+a1cGVNKHluRuB+wV1TQnAqUlManJQbrThpwNx8Yh57Z+QnTvOtivEWPwz8Y4pd9GXig24UpYs7o+kidgfekGthbvRY4gSlj5QuVjgI7z2y3lD6kpA++uxutKkVbWT5FAQPCItOxWGg1IUfGKG0r6LekLU8iRqW4zL66nB7ED1djPmEkqP1qq7bZabbZra1brTBjwojQw2xHbCEJ+AFZlKhZufmJs1fWVenllE/JYbKyQpLoCfXzzhUQ1NbPWW5MSY1vt8yRHkOLLanEpLa0bkLCeYCkoGFdM5zjlUvpTFxsLTumJJp0tK3kxBbDZ2ocuTbLIhJtLsxEzteyUktYwpTe5X8plSU7eu1JIJ5JFTqmKV400GxQR688XVbyoUpSlIShSlKIIVrLxdTavUMMdr61Mbi+9jbvz7XnjHStnWg1XZVX2Hb4iozMhhE9l59t3G0tpJzyPXu5Um6VBJ3M4VZCCsBeUYGptRT4sxdltrIEp5EcNPl0I2qedU33oVjG3OcHr0rY6eTqFiGqPe0x1hA/FPIkl5xfPov8Wgchjn399RO/aIaj3B2RaNOwFwCmIt6KgoaS8W3lrWCDy90jrW+0fHhBlcyDpOPZmZDSHEPMuNrEhJ5j3O7Bzz8aaNKcL3f/x6fSHryGRLgt345Vrb/u66GMWbq6/W6ZdUSbJBLFuQ26tbc1RUtLiiEYSWxz9k558u7NbW/wCp2bDLitSGFuIfbdXlvmsqQUBKEp+cpRWAOY51rNQaduVyTqRDTDLiLhGistJWsAK2KWVg+Awr66xbzw/hrvEGTp+3QLaplDqy+22EgOBTa2tyRzUncg5HhXhU+Ad2/wD9HlwpHSEyilJ37cafdHO16x64zNwh3uJM1bAkOsuyAYzrs1MhMN9fJO5AQkIzySCNwSehG4k5lv1965oWXfHbYpiXFbQ6uEXc5QvBbWlWOaVA5zjqFDurIda1Hflx4Nxtca2xG3m3pDiZQeL3ZqC0obASMAqCcqVg4GMc8jS3HRd3c4eWtiCGW7zHhtQ30KWNjzW5JWgq8UkbknxBHRRrk9qipbqRQ5i9fL83hQdg5QPUBqMjYC/M568LHjEhVqG8TZMn5BsjUuLHdUyqRJldgHloJCw2AhWQCCNxwMg48a2se6tq06btOYft6ENqceblJ2qZCc7t2Mjlg8xkEcxUTmWS/Qkm2wo8mTBS+69GchXMwloDiisodGPaAJOFDJx3ZHPcW/TkpWhJVjvlzfmuS0OpdcLpc7MOZAQhSuZCQQAT1xnvxS6FuVIIOXhX88zDZ1tkJBBFK6Z053+QvHqRqPUK4qbkjSrireoBYQJIMsoPPd2O3Gcc9m/d9fKvO46kCLRqBSkusG3qSwhbRBW4tbSFI2hQICipwJAIPP7K0c606ynK9WUZDMsNhkXCLdlsxuQx2vYAbt3eU9M8t2Ode38D7pKvK4U2VI+TTKbmLmIkbX3ltR2m28kcwd6VrJ8UjxpJS3skg+PQ8oWDUvWqyBrY11HM6V4dI2Fv1IiNoq3ONRJki4OrMJMFx/tHjISVBaFuH6JQslZ7hnHMCs+FfLii9M2u+2tuE9JSpUZ1iR27ThSMqRkpSUqA54IwQDg8iK0P4I3a035cmyvGS228m4NGfIKit4oU082pWCQFtlJCsHCk9MGtxHZvd31BCn3SA3bYsErW2wHw8466pJRuJSMJSEqVgZJJPdjn02p0UCqgi2ViNTWkJuoYuU0INTncHQUr4a6x4vX6/uX25Q7XY4stmAtDayuaWnXCptK8JSUFPzgOah9Vedq1YxeL81AixnUtrgmXvd9laFB0tKaUnuIUkg8+orDUNSWzVF6egWBuY1OdadZeXMQ0hO1lCCFDBUOaT0BrXKtVz0jJjahzHuCuwcjzkqc9Xy49I7ULbJBGN6ynaccik55GvC44k1vSprbStqW4dY6DTKk0tUgUvmaXre18svpt3tYKROm2+PbHJM5ud6jGjocCe2IZQ6palEYQlIXzPPoMZJArZWy4Xty4GJeLImLlBWiRGkduycdUklKVJVz7xg8+dRtjTuoGZC9SIRCF3VOdlqhKdPZFpbSGiz2mOSsNIVuxjdkYxzqR2yVqCZP33C1x7bESggNl8PPLXy55T7KUjn4k+WOajSnCe/XlbTnCb6Gkp/Z0Nr3vXle48Dn5bmlKU7hhClKUQQpSlEEKUpRBHiVAdaxbncYtos0m5TCpLEZpTqylOTgDPIDqapPj3qO/2TUlias96nwG3WHFOJjPKbCyFpAJx161OuK+o7hpnhNKuFseUzNcU1HbeHVsrOCoeeM486jVYkgF9NKdmL+IrE2jBHSmVWCD25IA4UIF4xtC8RL1qC/fJmpNNLs6pUUTber2iHmskEKJHJWMHHhnyqxdwrjhm/a10u3ZdWJ1HNcTcC68htcpxzeGnNi0uJUcHP8AHuNS3jDrLU0HiV2Vn1Bc4MVyCw6lmPIUhIKgSTgd9Q8vj4bl1LeBJBHCtFCo5RY53Y9T06luWUlKVBWW9QFBooXqc/jWOmtyfDFaXVuo2NL6Qm3txlb6mEfi2G0kqdcPJKQBz5nH1ZqmOI2tL5H4N6ImW28zYsyeyHH32Xilbm1oA7iOuVKz8aikjiDqtjgdGT8vXBcubdX23JiniXQ0222diVdQCV938aczOPNNlTYBqE1r1Ap6iGMhsjMPpbeJFCvdpcZE1vTkYvbQesrvqGVcLVqaxGzXeFsWY43FC2lpBSoKPUg8iO7lU33CuV9HXzVmjuLVktc6+SZUa4+rKeYU+t1tSJCQUnCuihuHMeHhXq4ga21dauLl7Yh6kurMSNNG1huQoNpSAk7cdMdaRax9LUtvvJJIVunKvHplDl7ZByYnS3LKSEqRvilaaA0rU53uT1jql15plpTrhCUIBUpR7gOpqtdM8T7peNaR4tx007AslyW8i13BQXl4tqwN4IwncM48/GoJddd6htPEjXr0e7y3I8WAVwo7jhU0ytamEpWlJ5ZG8mq7F51vbLTC1o1qi4FUmW6wgqlOLUVthKjvSTtKTu6fGuZzHglaezBokmuWQNPzTl0jvDNklONq7UpqoJ3SSc1J3qCmotnUWIpeo7M3JpvFUFxk1LqOPpfSepbLeZ9uRPikvNxXlNpKyhDgyB16qFe636nvmo/SVtlvhXqai1NxGX3ozTxDS8Rw4rckcjlS0g/CpFeMNpeLO6a1SBz3tfDWIVvZt9csJrfATurJztuGhHU1tEr1dxNu1i1a/As+mnbnbrahpy6ykBWWQtQGEADCiE8z/wDhrbaN0/d2NRXnVN6vKpguT2+DHafcUzHjnmnCVYAURjPLljzNc83bUGsNZ6j1Ddmb9LjM2xtyYlhEhbaW2UuBASgJON3tA5PXnzqVq13qab6M6pxvU1u5w7uiJ6626UurbKdwClDmeuCe/AqKaxhC3lrcqQmqk5Utb041veLBMbNOtS7bTO6FLKULzJG9Qiteee7S1BfM9JZGcV+1ynY9b6809qPTE2bqeXcol2S28qLIcLiezU8popO7or2SQR5V1YOlTmHYiidSSlJBFLHncRVsZwVzC1JC1BQVWhFdDQi9MjClKVIxDQpSlEEKUpRBClKUQRzp6SH+dWnv7O7/AIiamfHr+hgf2yP/ABqGekh/nVp7+zu/4iamHHV5p/guexdQ4EzI+7YoKxzPhVSe9+f6D8JjQ5b+HhH3lfjEUdqj+ibRH+on/wDMVvOKcZUvicG05ymxNOcvzWVK/hWh1OtKuFOiUJUkqSxOykHJH5RVgXuD8oekdAty0/zixdiQfEw3R+2oRLfahSOJaH9sWlx7sFId+yJg+S6xD7pJN40loe2JXn1S1zXVjw2rc/g2K0s7+h6y/wC05v8AhsVn6AZdnSLspwEpt2nZyh5FSSP2uGsCeD/kcsyscvlSaP8AhM00cJcb7U6pp5bg+USDKQy+lgZJXX+rtFehESm6f066P/s9o/cRWt4jRFSuJ2uFpyQw6l0/Dc2j/rrY3BSXeO2j+zUF4YtA9k557EVtLnA+UuLHFKKE7lfJkhxI80KZWP3afut9qlxHFZ/CYiWHvZ1suHRof+xMRJUw3BerZqjlTtnjKJ898YH9leu5/wBBdg/2vN/cbrDsjvbWLUygnGLQ2n7JDAzWVc1o/wAh1hb3p3i7TSU5542N91MN/eQtXFJ/HEslvs3UNjRxI8motfiZCbk+i3puSogLjNwlJz37mthA/vfdWk9HdtEviDd7hIWFSGoCEIBHPBUEk/UEJH11k8WJ7jXAfQ9mTyXKZZcKe/2GAB96xWJwwa/BX0mJ+ns7ULQ9FGe/AS4n901OukDE2l6DdB6kGkVSXSo4DMNV7yu0UPupUmvnEP0p/Mtf/wCxn/8AmG6y4f8A4Yrp/wC4Gf8ACFYWl1Jbi6+DikpJs76QFHGT6w3yrOhgj0YbmSOR1A1g/wDxioln3P8Agv1MWKZ/i/8Ala/CI1rctm9XjQdtt296TFaZiuo2kYcMpa8Dx9lQORXZY6VV3BjS2nmeG9l1C1Z4gurzKiuYUZcPtqHU9OQA5VaNXDA5NbDRdWalYSbcALRmu1eJompgMNJIDRUL6kqJPhwhSlKnIq0KUpRBClKUQQpSlEEVxxK4VniFc4Ev5b+T/VGlt7fV+137iDn3hjpWBp7gnBtGib7pq4Xdc5i6ltfatsBpTCkZ2qHM5OcH7u+rWpTBWFyy3S+pFVGxz4UyyyiWRjs8iXTKpcohJBAoLEGovSud84oe1ejizHvrT911J63BacCiw1G7NToBztJKjgHvxU9k8OfWONETX3yrsEdkNCCGM5whSM793L3vDuqd0rlnCZVkbqEUuDmcxl5QpM7Q4hMq33XandKchkrMZa8c4qjT3BdqwDUgRfS98sQ3IaD6tt9XStROfe9rqPDpXpb4FwjwyOlZV7W4+3NVNjzkRwktqUkJKSjccggc+Y7vCrdpQMJlAN3ctQjXI3OseHaHECrf7U1qDkM0ig04eesU1ojgQzprVka+3S9/KDkRXaMMtMdmnfjAUokknHcB31JIHDFMPiVf9VOXftkXdhxhUTsMdmFhIPtbufu+A61YNK9awqVaSEoRYGuueUczGPT8wtTjrlSobpsMq1pla/CKd0twHh2Jdzbn31dwiz4C4LjQj9kUhSkqCgrceYKRjlWkj+jYgXZJl6pU7ACsqQ3G2urT3jO4gZ8cVftKSOCSRSlJbsMrn6w5TtTiiVrWHjVWdhoKcLHmIrjWnCpGrr9Y5Yu/qMO1NpbRESx2m4BYVjduGOSQOndXrlcJy5xpRr+PfewIfQ8qH6vndhGxQ37u8eVWXUc1zd5tk0a/Pt60okdqy0lakhW0LdSgkA8s4UcZpwcMl3F7xTckHM5iw8oYDHJxhrdC+6EqTSg91V1DLXjnzistS+j0zddTSbnZ7+ILEp1Ty4zsftOzKjlW0hQ5ZJOD0qRS+DsFfCJnQ8C7ORwmUmY7McZC1OrGc+yCMdwHPkAOtSfh7fJ2peGFiv1y7L1ubDQ872Sdqdx64HdUnpP9TSja10Rc1Bz8acPCFxtNiL7bVXTRFCmwzGVbXpzrGi0bp06T0Rb9Pet+t+qIKO32bN+VFXTJx18a3tK9Mh1TSEFIBytKefgTinzaEtpCE5C0RTzqnVqdcNSSSepj3UoOlK7jiFKGlEEf/9k=" alt="Logo Trường THCS và THPT M.V. Lô-mô-nô-xốp">
+      </div>
+      <div class="school-name">
+        <small>TRƯỜNG THCS VÀ THPT</small>
+        <strong>M.V. LÔ-MÔ-NÔ-XỐP</strong>
+      </div>
+    </div>
+    <div class="tet-right">
+      <svg class="top-blossom" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M178 4 C135 16, 86 28, 22 46 M112 22 C84 18, 58 14, 34 8" stroke="#5A3722" stroke-width="3.2" stroke-linecap="round"/>
+  <g transform="translate(128 24) scale(0.74)">
+    <circle cx="0" cy="-11" r="8.5" fill="#F9B5C6"/><circle cx="10.5" cy="-3.4" r="8.5" fill="#F28AA4"/>
+    <circle cx="6.5" cy="9" r="8.5" fill="#F8A8BC"/><circle cx="-6.5" cy="9" r="8.5" fill="#F28AA4"/>
+    <circle cx="-10.5" cy="-3.4" r="8.5" fill="#F9B5C6"/><circle cx="0" cy="0" r="4.2" fill="#C93B62"/>
+  </g>
+  <g transform="translate(80 34) scale(0.68)">
+    <circle cx="0" cy="-11" r="8.5" fill="#F9D448"/><circle cx="10.5" cy="-3.4" r="8.5" fill="#F5C733"/>
+    <circle cx="6.5" cy="9" r="8.5" fill="#FBE06B"/><circle cx="-6.5" cy="9" r="8.5" fill="#F5C733"/>
+    <circle cx="-10.5" cy="-3.4" r="8.5" fill="#F9D448"/><circle cx="0" cy="0" r="4.2" fill="#D97706"/>
+  </g>
+  <g transform="translate(42 44) scale(0.58)">
+    <circle cx="0" cy="-11" r="8.5" fill="#F8A8BC"/><circle cx="10.5" cy="-3.4" r="8.5" fill="#F28AA4"/>
+    <circle cx="6.5" cy="9" r="8.5" fill="#F9B5C6"/><circle cx="-6.5" cy="9" r="8.5" fill="#F28AA4"/>
+    <circle cx="-10.5" cy="-3.4" r="8.5" fill="#F8A8BC"/><circle cx="0" cy="0" r="4" fill="#C93B62"/>
+  </g>
+  <circle cx="22" cy="46" r="3.6" fill="#F28AA4"/>
+  <circle cx="54" cy="14" r="3.6" fill="#F9D448"/>
+</svg>
+      <div class="tet-badge">
+        <span>XUÂN ĐINH MÙI</span>
+        <b>2027</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="decor-left" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Corner golden lattice -->
+  <path d="M12 12 H78 V24 H24 V78 H12 Z" stroke="#D9AE4E" stroke-opacity="0.38" stroke-width="1.6"/>
+  <path d="M24 24 H56 V36 H36 V56 H24 Z" stroke="#D9AE4E" stroke-opacity="0.3" stroke-width="1.3"/>
+  <!-- Upper branch (Hoa Mai - yellow apricot) -->
+  <path d="M-8 62 C35 55, 78 38, 128 16 M54 46 C78 58, 102 68, 124 72 M26 56 C44 35, 62 22, 82 10" stroke="#5A3722" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M62 44 C78 32, 95 26, 114 22" stroke="#6E452C" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <ellipse cx="42" cy="30" rx="8" ry="3.8" transform="rotate(-32 42 30)" fill="#5B8F4E"/>
+  <ellipse cx="102" cy="40" rx="7.5" ry="3.5" transform="rotate(24 102 40)" fill="#4D7E42"/>
+  <ellipse cx="78" cy="70" rx="7" ry="3.4" transform="rotate(-18 78 70)" fill="#5B8F4E"/>
+  <!-- Mai Flower 1 (large) -->
+  <g transform="translate(68 58)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9D448"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F5C733"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F9D448"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F5C733"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#FBE06B"/>
+    <circle cx="0" cy="0" r="5" fill="#D97706"/>
+    <circle cx="0" cy="0" r="2.2" fill="#FFF3B0"/>
+  </g>
+  <!-- Mai Flower 2 -->
+  <g transform="translate(38 42) scale(0.82)">
+    <circle cx="0" cy="-12" r="9.5" fill="#FBE06B"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F5C733"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F9D448"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F5C733"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F9D448"/>
+    <circle cx="0" cy="0" r="4.8" fill="#D97706"/>
+  </g>
+  <!-- Mai Flower 3 -->
+  <g transform="translate(106 32) scale(0.75)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9D448"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#FBE06B"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F5C733"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F9D448"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F5C733"/>
+    <circle cx="0" cy="0" r="4.6" fill="#D97706"/>
+  </g>
+  <!-- Mai buds -->
+  <circle cx="128" cy="18" r="4.5" fill="#F9D448"/>
+  <circle cx="120" cy="70" r="4.8" fill="#F5C733"/>
+  <circle cx="88" cy="84" r="4" fill="#FBE06B"/>
+
+  <!-- Lower branch (Hoa Đào - pink peach blossom) -->
+  <path d="M-10 225 C42 204, 88 178, 146 138 M44 202 C82 214, 118 218, 152 212 M78 182 C98 156, 116 142, 134 128" stroke="#53301E" stroke-width="4.8" stroke-linecap="round"/>
+  <ellipse cx="96" cy="166" rx="7.5" ry="3.4" transform="rotate(-28 96 166)" fill="#5B8F4E"/>
+  <ellipse cx="128" cy="196" rx="7.5" ry="3.4" transform="rotate(20 128 196)" fill="#4D7E42"/>
+  <!-- Đào Flower 1 (large) -->
+  <g transform="translate(46 206)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F8A8BC"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="0" cy="0" r="4.8" fill="#C93B62"/>
+    <circle cx="0" cy="0" r="2" fill="#FFE08A"/>
+  </g>
+  <!-- Đào Flower 2 -->
+  <g transform="translate(86 184) scale(0.86)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9B5C6"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="0" cy="0" r="4.6" fill="#C93B62"/>
+    <circle cx="0" cy="0" r="2" fill="#FFE08A"/>
+  </g>
+  <!-- Đào Flower 3 -->
+  <g transform="translate(114 214) scale(0.78)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F8A8BC"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="0" cy="0" r="4.5" fill="#C93B62"/>
+  </g>
+  <!-- Đào Flower 4 -->
+  <g transform="translate(132 146) scale(0.68)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9B5C6"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="0" cy="0" r="4.5" fill="#C93B62"/>
+  </g>
+  <!-- Đào buds -->
+  <circle cx="152" cy="208" r="4.5" fill="#F28AA4"/>
+  <circle cx="148" cy="134" r="4" fill="#F8A8BC"/>
+  <circle cx="66" cy="236" r="4.2" fill="#F28AA4"/>
+</svg>
+  <svg class="decor-right" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Corner golden lattice bottom-right -->
+  <path d="M268 248 H202 V236 H256 V182 H268 Z" stroke="#D9AE4E" stroke-opacity="0.38" stroke-width="1.6"/>
+  <path d="M256 236 H224 V224 H244 V204 H256 Z" stroke="#D9AE4E" stroke-opacity="0.3" stroke-width="1.3"/>
+  <!-- Golden cloud -->
+  <path d="M182 194 C182 184, 195 178, 205 183 C211 171, 229 170, 236 181 C246 180, 254 189, 249 198 C246 204, 236 205, 226 205 H194 C185 205, 182 200, 182 194 Z" fill="#D9AE4E" fill-opacity="0.22" stroke="#E8C56C" stroke-opacity="0.58" stroke-width="1.5"/>
+  <!-- Branch (Hoa Đào & Hoa Mai mix) -->
+  <path d="M288 32 C240 52, 198 78, 148 118 M236 58 C206 46, 182 40, 158 44 M218 72 C228 96, 236 118, 244 138" stroke="#5A3722" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="192" cy="64" rx="7.5" ry="3.5" transform="rotate(24 192 64)" fill="#5B8F4E"/>
+  <ellipse cx="236" cy="98" rx="7.5" ry="3.5" transform="rotate(-22 236 98)" fill="#4D7E42"/>
+  <!-- Đào Flower 1 -->
+  <g transform="translate(226 62)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F8A8BC"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="0" cy="0" r="4.8" fill="#C93B62"/>
+    <circle cx="0" cy="0" r="2" fill="#FFE08A"/>
+  </g>
+  <!-- Đào Flower 2 -->
+  <g transform="translate(184 86) scale(0.84)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9B5C6"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="0" cy="0" r="4.6" fill="#C93B62"/>
+  </g>
+  <!-- Mai Flower accent -->
+  <g transform="translate(244 114) scale(0.8)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F9D448"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F5C733"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#FBE06B"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F5C733"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F9D448"/>
+    <circle cx="0" cy="0" r="4.6" fill="#D97706"/>
+  </g>
+  <!-- Small Đào flower -->
+  <g transform="translate(154 112) scale(0.68)">
+    <circle cx="0" cy="-12" r="9.5" fill="#F8A8BC"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="7" cy="9.7" r="9.5" fill="#F9B5C6"/>
+    <circle cx="-7" cy="9.7" r="9.5" fill="#F28AA4"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="#F8A8BC"/>
+    <circle cx="0" cy="0" r="4.4" fill="#C93B62"/>
+  </g>
+  <!-- Buds -->
+  <circle cx="158" cy="44" r="4.2" fill="#F28AA4"/>
+  <circle cx="206" cy="118" r="4.4" fill="#F8A8BC"/>
+  <circle cx="256" cy="84" r="4" fill="#F9D448"/>
+</svg>
+  <div class="khung hero-inner">
+    <h1>Kiểm tra thường xuyên Toán 6 – Học kì II</h1>
+    <p>Năm học 2026 - 2027</p>
+    <div class="gv-pill">
+      <span class="gv-item">👩‍🏫 Giáo viên: Nguyễn Thế Quỳnh Nga</span>
+      <span class="gv-sep" aria-hidden="true"></span>
+      <span class="gv-item">🏅 Tổ Toán - Tin</span>
+    </div>
+  </div>
+</header>
+
 <main class="khung">
-<div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
-<div class="bai"><span class="so">1</span><div class="ten">KIỂM TRA THƯỜNG XUYÊN 30 PHÚT – TOÁN 6 (HK II)</div><div class="nut"><a class="n bai-giang" href="de/de-01-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/de-01-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/de-01-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/de-01-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
-<p id="khong" hidden>Không có đề nào khớp.</p>
+  <div class="info-strip">
+    <div class="info-card">
+      <div class="info-ic">📝</div>
+      <div><small>Cấu trúc đề:</small><span>3 phần • 10 câu hỏi</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-ic">⏱️</div>
+      <div><small>Thời gian làm bài:</small><span>30 phút • Thang điểm 10</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-ic">🎯</div>
+      <div><small>Đa chế độ:</small><span>Học tập • Thi thử • Trình chiếu</span></div>
+    </div>
+  </div>
+  <div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
+  <div class="bai"><span class="so">1</span><div class="ten">KIỂM TRA THƯỜNG XUYÊN 30 PHÚT — TOÁN 6 (HK II)</div><div class="nut"><a class="n bai-giang" href="de/de-01-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/de-01-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/de-01-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/de-01-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
+  <p id="khong" hidden>Không có đề nào khớp.</p>
 </main>
-<footer></footer>
-<script id="du-lieu" type="application/json">{"tieu_de": "Kiểm tra thường xuyên Toán 6 – Học kì II", "phu_de": "Trường THCS và THPT M.V. Lô-mô-nô-xốp – Năm học 2026–2027", "chan_trang": "", "mau": "#85CED1", "de": [{"ma": "de-01", "ten": "KIỂM TRA THƯỜNG XUYÊN 30 PHÚT – TOÁN 6 (HK II)", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}]}</script>
+<footer>© 2027 Trường THCS và THPT M.V. Lô-mô-nô-xốp • Biên soạn: GV. Nguyễn Thế Quỳnh Nga • Chào Xuân Đinh Mùi 2027</footer>
+<script id="du-lieu" type="application/json">{"tieu_de": "Kiểm tra thường xuyên Toán 6 – Học kì II", "phu_de": "Năm học 2026 - 2027", "chan_trang": "© 2027 Trường THCS và THPT M.V. Lô-mô-nô-xốp • Biên soạn: GV. Nguyễn Thế Quỳnh Nga • Chào Xuân Đinh Mùi 2027", "mau": "#0E2748", "de": [{"ma": "de-01", "ten": "KIỂM TRA THƯỜNG XUYÊN 30 PHÚT — TOÁN 6 (HK II)", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}]}</script>
 <script>
 (function(){
   var b=[].slice.call(document.querySelectorAll('.bai')),t=document.querySelector('.tim');
   if(b.length<9)return; t.hidden=false;
-  function g(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
+  function g(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
   t.firstChild.addEventListener('input',function(){
     var q=g(this.value.trim()),n=0;
     b.forEach(function(x){var ok=g(x.children[1].textContent).indexOf(q)>=0;x.hidden=!ok;n+=ok});
